@@ -7,7 +7,7 @@
 <title>Ilham & Qonita — Wedding Invitation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Caveat:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--maroon:#650b17;--maroon2:#3b0610;--gold:#d6ad55;--cream:#f8f0df;--black:#130d0d}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:#29191a;font-family:Montserrat,sans-serif}
@@ -436,6 +436,50 @@ body:not(.locked) > nav{display:flex !important}
   .gift-card{padding:26px 18px}
 }
 
+
+
+/* ===== Halaman scrapbook perkenalan mempelai pria ===== */
+.groom-note{
+  --paper:#573727;
+  position:relative;isolation:isolate;overflow:hidden;
+  max-width:none;min-height:760px;padding:105px 7% 55px;
+  color:#f8ead4;
+  background:
+    radial-gradient(ellipse at 18% 20%,#79513b55,transparent 42%),
+    radial-gradient(ellipse at 85% 82%,#2c160f55,transparent 45%),
+    repeating-linear-gradient(0deg,#ffffff05 0 1px,transparent 1px 4px),
+    linear-gradient(145deg,#63432f,#42271d 72%,#563626);
+}
+.groom-note-inner{position:relative;z-index:2;max-width:900px;min-height:590px;margin:auto;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:22px}
+.groom-copy{max-width:470px;text-align:center;margin:auto;padding:10px 0}
+.groom-kicker{font:600 13px Montserrat,sans-serif;letter-spacing:3px;margin:0 0 15px;color:#f7e8d0}
+.groom-copy h2{font:700 clamp(54px,8vw,86px)/.82 Caveat,cursive;letter-spacing:1px;color:#fff0d8;margin:0 0 18px;text-shadow:2px 3px 0 #28170f66;transform:rotate(-3deg)}
+.groom-copy h2 span{display:inline-block;margin-top:8px}
+.groom-role{font:italic 15px/1.65 "Cormorant Garamond",serif;letter-spacing:.4px;margin:22px 0 10px;color:#f0dcc0}
+.groom-heart{font:28px "Cormorant Garamond",serif;margin:12px 0;color:#f8e9d0}
+.groom-message{font:500 22px/1.35 Caveat,cursive;max-width:440px;margin:18px auto;color:#fff0dc;transform:rotate(-1deg)}
+.groom-made{font:600 12px/1.8 Montserrat,sans-serif;letter-spacing:1.8px;margin:35px 0 0;color:#f7e8d0;transform:rotate(-2deg)}
+.groom-made span{font-size:10px;letter-spacing:1px}
+.groom-portrait-wrap{position:relative;align-self:end;justify-self:center;width:min(100%,360px);min-height:500px;display:flex;align-items:flex-end;justify-content:center}
+.groom-portrait{display:block;width:100%;max-height:570px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 2px #fff0d8) drop-shadow(0 0 5px #fff0d8) drop-shadow(0 12px 12px #1b0d0980)}
+.groom-sticker-heart{position:absolute;right:5%;top:18%;font:48px "Cormorant Garamond",serif;color:#f7e8d0;transform:rotate(14deg)}
+.groom-signature{position:relative;z-index:2;text-align:center;font:italic 17px "Cormorant Garamond",serif;letter-spacing:1px;color:#e9d2b5;margin:25px auto 0}
+.groom-lace{position:absolute;z-index:3;top:0;left:0;width:100%;height:43px;background-color:#f5ead9;mask-image:radial-gradient(circle at 18px 0,transparent 0 12px,#000 12.8px);mask-size:36px 42px;mask-repeat:repeat-x;opacity:.95}
+.groom-lace:after{content:"";position:absolute;left:0;right:0;top:0;height:25px;background:repeating-radial-gradient(ellipse at 18px 0,#f5ead9 0 3px,transparent 3.5px 7px);background-size:36px 25px}
+.groom-paper-grain{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
+@media(max-width:750px){
+  .groom-note{padding:90px 22px 42px;min-height:0}
+  .groom-note-inner{grid-template-columns:1fr;gap:4px;min-height:0}
+  .groom-copy{max-width:440px;width:100%;padding:8px 0 0}
+  .groom-copy h2{font-size:68px}
+  .groom-message{font-size:21px;max-width:390px}
+  .groom-portrait-wrap{width:min(78%,300px);min-height:0;margin:5px auto 0;align-self:auto}
+  .groom-portrait{max-height:430px}
+  .groom-sticker-heart{right:0;top:12%;font-size:40px}
+  .groom-signature{font-size:15px;margin-top:8px}
+  .groom-lace{height:35px;background-size:auto 35px}
+}
+
 </style>
 </head>
 <body class="locked">
@@ -464,7 +508,7 @@ body:not(.locked) > nav{display:flex !important}
 
 <nav>
   <div class="brand">Ilham & Qonita</div>
-  <div class="links"><a href="#home">HOME</a><a href="#couple">MEMPELAI</a><a href="#story">OUR STORY</a><a href="#gallery">GALERI</a><a href="#family">KELUARGA</a><a href="#gift">GIFT</a><a href="#rsvp">RSVP</a></div>
+  <div class="links"><a href="#home">HOME</a><a href="#couple">MEMPELAI</a><a href="#story">OUR STORY</a><a href="#about-groom">ABOUT GROOM</a><a href="#gallery">GALERI</a><a href="#family">KELUARGA</a><a href="#gift">GIFT</a><a href="#rsvp">RSVP</a></div>
 </nav>
 
 <main>
@@ -523,6 +567,32 @@ body:not(.locked) > nav{display:flex !important}
 
 
 
+
+<section class="groom-note" id="about-groom" aria-labelledby="groom-note-title">
+  <div class="groom-lace" aria-hidden="true"></div>
+  <div class="groom-paper-grain" aria-hidden="true"></div>
+  <div class="groom-note-inner">
+    <div class="groom-copy">
+      <p class="groom-kicker">A LITTLE SOMETHING BY</p>
+      <h2 id="groom-note-title">ILHAM<br><span>ADITYA</span></h2>
+      <p class="groom-role">Groom-to-be,<br>and the guy behind this invitation.</p>
+      <div class="groom-heart" aria-hidden="true">— ♡ —</div>
+      <p class="groom-message">“Halo, aku Ilham!<br>
+        Undangan ini aku desain sendiri, dengan sepenuh hati untuk seseorang yang sebentar lagi akan menjadi teman hidupku.
+        <br><br>
+        Semoga kalian suka dengan hasilnya. Terima kasih sudah menjadi bagian dari cerita dan hari bahagia kami. Sampai bertemu!”
+      </p>
+      <p class="groom-made">MADE WITH LOVE<br><span>(AND A LITTLE BIT OF DRAMA)</span></p>
+    </div>
+    <div class="groom-portrait-wrap">
+      <img class="groom-portrait" src="assets/images/groom-cutout.png"
+        onerror="this.onerror=null;this.src='assets/images/groom.jpg'"
+        alt="Ilham, calon mempelai pria">
+      <span class="groom-sticker-heart" aria-hidden="true">♡</span>
+    </div>
+  </div>
+  <p class="groom-signature">A small page, made with a big heart.</p>
+</section>
 
 <section class="details">
   <!-- Siluet Rumah Gadang dan ukiran Minangkabau dekoratif -->

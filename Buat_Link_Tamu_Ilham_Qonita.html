@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -168,7 +167,7 @@ Kirim via WhatsApp
 <p class="note">
 Cara pakai: ketik nama tamu, lalu klik Buat Link Undangan.
 Alamat website sudah otomatis terisi.
-Nama tamu akan ditampilkan tanpa tambahan tulisan pasangan.
+Nama tamu akan ditampilkan sesuai nama yang dimasukkan, tanpa tambahan tulisan pasangan.
 </p>
 
 </main>
@@ -194,10 +193,15 @@ function createLink(){
 
   const url=new URL(base);
 
+  // Hapus seluruh parameter lama, termasuk parameter pasangan
+  url.searchParams.delete('pasangan');
   url.search='';
-  url.hash='';
 
+  // Hanya gunakan parameter nama tamu
   url.searchParams.set('to',name);
+
+  // Pastikan tidak ada parameter pasangan
+  url.searchParams.delete('pasangan');
 
   document.getElementById('link').textContent=url.toString();
 

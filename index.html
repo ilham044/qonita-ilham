@@ -789,7 +789,20 @@ const cover=document.getElementById('cover'), music=document.getElementById('mus
 // Nama penerima diambil dari parameter link, contoh: ?to=Ridwan
 const params = new URLSearchParams(window.location.search);
 const namaTamu = (params.get('to') || 'Tamu Undangan').replace(/\\+/g, ' ').trim();
-document.getElementById('nama-tamu').textContent = namaTamu ? namaTamu + ' & Pasangan' : 'Tamu Undangan';
+
+// Membaca nama dan pilihan pasangan dari link undangan
+const params = new URLSearchParams(window.location.search);
+
+const namaTamu = (params.get('to') || 'Tamu Undangan').trim();
+const tampilkanPasangan = params.get('pasangan') !== '0';
+
+// Menampilkan nama sesuai pilihan checkbox
+const namaTamuElement = document.getElementById('nama-tamu');
+
+namaTamuElement.textContent = params.has('to')
+  ? namaTamu + (tampilkanPasangan ? ' & Pasangan' : '')
+  : 'Tamu Undangan';
+
 document.getElementById('openBtn').addEventListener('click', async()=>{
   cover.style.opacity='0'; cover.style.transition='opacity .8s ease';
   setTimeout(()=>cover.style.display='none',800);

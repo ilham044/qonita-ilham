@@ -380,40 +380,6 @@ footer small{display:block;font:11px Montserrat;color:#fff8;margin-top:8px}
     }
   });
 
-  // Pembuat link tamu: menghasilkan URL dengan parameter nama penerima.
-  let latestGuestUrl = "";
-  $("makeLinkBtn").addEventListener("click", () => {
-    const name = $("guestNameForLink").value.trim();
-    const output = $("generatedLink");
-    if (!name) {
-      output.style.display = "block";
-      output.textContent = "Silakan masukkan nama tamu terlebih dahulu.";
-      latestGuestUrl = "";
-      return;
-    }
-    const url = new URL(window.location.href);
-    url.search = "";
-    url.hash = "";
-    url.searchParams.set("to", name);
-    latestGuestUrl = url.toString();
-    output.style.display = "block";
-    output.textContent = latestGuestUrl;
-  });
-  $("copyLinkBtn").addEventListener("click", async () => {
-    const output = $("generatedLink");
-    if (!latestGuestUrl) {
-      output.style.display = "block";
-      output.textContent = "Buat link terlebih dahulu dengan mengisi nama tamu.";
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(latestGuestUrl);
-      output.textContent = "Link berhasil disalin: " + latestGuestUrl;
-    } catch (err) {
-      output.textContent = "Salin link berikut secara manual: " + latestGuestUrl;
-    }
-  });
-
   // Galeri foto dan slider.
   const galleryImages = Array.from(document.querySelectorAll(".gallery-grid img"));
   let currentGalleryIndex = 0;
@@ -512,9 +478,6 @@ footer small{display:block;font:11px Montserrat;color:#fff8;margin-top:8px}
       feedback.textContent = "Mohon isi nama dan konfirmasi kehadiran.";
       return;
     }
-    const phone = "6287798932442";
-    const waText = `Halo Ilham & Qonita,\n\nNama: ${name}\nKehadiran: ${attendance}\nUcapan: ${message}`;
-    const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(waText)}`;
     button.disabled = true;
     button.textContent = "Mengirim...";
     feedback.textContent = "Menyimpan ucapan dan doa...";
@@ -527,7 +490,6 @@ footer small{display:block;font:11px Montserrat;color:#fff8;margin-top:8px}
         $("attendance").value = "";
         $("message").value = "";
         loadGuestbook();
-        window.open(waUrl, "_blank", "noopener");
         $("guestbook").scrollIntoView({behavior:"smooth",block:"start"});
       } else {
         feedback.textContent = "Ucapan belum berhasil disimpan. Silakan coba lagi.";

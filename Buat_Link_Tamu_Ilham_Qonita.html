@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -98,6 +99,14 @@ button:hover{
  display:block
 }
 
+#link{
+ margin-top:8px;
+ padding:10px;
+ background:#f5eddf;
+ border-radius:4px;
+ overflow-wrap:anywhere
+}
+
 .note{
  font-size:11px;
  color:#74503f;
@@ -159,7 +168,7 @@ Kirim via WhatsApp
 <p class="note">
 Cara pakai: ketik nama tamu, lalu klik Buat Link Undangan.
 Alamat website sudah otomatis terisi.
-Nama tamu akan ditampilkan tanpa tambahan tulisan & Pasangan.
+Nama tamu akan ditampilkan tanpa tambahan tulisan pasangan.
 </p>
 
 </main>
@@ -189,8 +198,6 @@ function createLink(){
   url.hash='';
 
   url.searchParams.set('to',name);
-
-  // Selalu menyembunyikan tulisan & Pasangan
   url.searchParams.set('pasangan','0');
 
   document.getElementById('link').textContent=url.toString();
@@ -209,6 +216,11 @@ async function copyLink(){
 
  const text=document.getElementById('link').textContent;
 
+ if(!text){
+  alert('Buat link undangan terlebih dahulu.');
+  return;
+ }
+
  try{
 
   await navigator.clipboard.writeText(text);
@@ -217,7 +229,6 @@ async function copyLink(){
  }catch(e){
 
   const t=document.createElement('textarea');
-
   t.value=text;
   document.body.appendChild(t);
   t.select();
@@ -259,12 +270,17 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
 Hormat kami,
 Ilham & Qonita`;
 
- const whatsappURL=
- 'https://wa.me/?text='+encodeURIComponent(message);
+ const whatsappURL='https://wa.me/?text='+encodeURIComponent(message);
 
  window.open(whatsappURL,'_blank');
 
 }
+
+document.getElementById('name').addEventListener('keydown',function(e){
+ if(e.key==='Enter'){
+  createLink();
+ }
+});
 
 </script>
 

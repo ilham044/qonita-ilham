@@ -94,9 +94,7 @@ button{
  font-family:Montserrat,sans-serif
 }
 
-button:hover{
- background:#c49a42
-}
+button:hover{background:#c49a42}
 
 .result{
  display:none;
@@ -188,6 +186,7 @@ function createLink(){
 
  const base=document.getElementById('base').value.trim();
  const name=document.getElementById('name').value.trim();
+ const partner=document.getElementById('partner').checked;
 
  if(!base){
   alert('Alamat website undangan belum tersedia.');
@@ -208,9 +207,8 @@ function createLink(){
 
   url.searchParams.set('to',name);
 
-  if(!document.getElementById('partner').checked){
-   url.searchParams.set('pasangan','0');
-  }
+  // Simpan pilihan pasangan secara eksplisit
+  url.searchParams.set('pasangan',partner?'1':'0');
 
   document.getElementById('link').textContent=url.toString();
 
@@ -236,11 +234,9 @@ async function copyLink(){
  }catch(e){
 
   const t=document.createElement('textarea');
-
   t.value=text;
   document.body.appendChild(t);
   t.select();
-
   document.execCommand('copy');
   t.remove();
 
@@ -254,13 +250,13 @@ function sendWhatsApp(){
 
  const name=document.getElementById('name').value.trim();
  const link=document.getElementById('link').textContent;
+ const partner=document.getElementById('partner').checked;
 
  if(!link){
   alert('Buat link undangan terlebih dahulu.');
   return;
  }
 
- const partner=document.getElementById('partner').checked;
  const guest=name+(partner?' & Pasangan':'');
 
  const message=`Assalamu'alaikum Warahmatullahi Wabarakatuh.
@@ -282,8 +278,7 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
 Hormat kami,
 Ilham & Qonita`;
 
- const whatsappURL=
- 'https://wa.me/?text='+encodeURIComponent(message);
+ const whatsappURL='https://wa.me/?text='+encodeURIComponent(message);
 
  window.open(whatsappURL,'_blank');
 

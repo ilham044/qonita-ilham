@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#5b0b16">
@@ -369,6 +370,213 @@ body:not(.locked) > nav{display:flex !important}
 .guestbook-refresh{display:block;margin:18px auto 0;background:transparent;border:1px solid var(--gold);color:var(--gold);padding:9px 16px;border-radius:30px;font:11px Montserrat;cursor:pointer}
 .guestbook-note{text-align:center;color:#fff8;font-size:10px;margin-top:12px}
 @media(max-width:750px){.guestbook{margin-top:32px}.guestbook-heading{font-size:29px}.guestbook-item{padding:14px}}
+
+  
+/* ===== HALAMAN KHUSUS ILHAM ===== */
+.groom-note {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: 100%;
+  max-width: none;
+  min-height: 720px;
+  margin: 0;
+  padding: 85px 7% 45px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 50% 45%, #754c36 0%, #593a2b 65%, #45291f 100%);
+  color: #f8ead5;
+}
+
+.groom-note-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1120px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.groom-copy {
+  text-align: center;
+  max-width: 570px;
+  margin: auto;
+}
+
+.groom-kicker {
+  font-family: Montserrat, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  margin: 0 0 15px;
+  color: #f4dfbd;
+}
+
+.groom-copy h2 {
+  font-family: Caveat, cursive;
+  font-size: clamp(65px, 8vw, 100px);
+  font-weight: 600;
+  line-height: .9;
+  margin: 0 0 15px;
+  color: #fff1dc;
+  text-shadow: 0 4px 8px #24130d55;
+}
+
+.groom-role {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.6;
+  color: #e8d3b9;
+  margin: 0;
+}
+
+.groom-heart {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 27px;
+  margin: 23px 0;
+  color: #f8e6c9;
+}
+
+.groom-message {
+  font-family: Caveat, cursive;
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: #fff0dc;
+  margin: 0 auto 35px;
+}
+
+.groom-made {
+  font-family: Montserrat, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 2;
+  color: #f3dfc2;
+  margin: 0;
+}
+
+.groom-made span {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.groom-portrait-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 390px;
+  height: 540px;
+  margin: auto;
+  border: 2px solid #d7c3a5;
+  padding: 5px;
+  background: #e8d7bf22;
+  box-shadow:
+    0 12px 35px #1d100d66,
+    0 0 15px #f5dfc455;
+}
+
+.groom-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.groom-sticker-heart {
+  position: absolute;
+  right: -17px;
+  top: 105px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 43px;
+  color: #fff0dc;
+  text-shadow: 0 2px 8px #0008;
+}
+
+.groom-signature {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: #e8d1ae;
+  margin: 35px auto 0;
+}
+
+/* Ornamen tekstur dekoratif */
+.groom-lace {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .08;
+  background-image:
+    radial-gradient(circle at 20% 30%, #fff 1px, transparent 2px),
+    radial-gradient(circle at 80% 70%, #fff 1px, transparent 2px);
+  background-size: 35px 35px, 45px 45px;
+}
+
+.groom-paper-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, #ffffff08, transparent 45%, #00000010);
+}
+
+/* Tampilan HP */
+@media (max-width: 750px) {
+  .groom-note {
+    min-height: auto;
+    padding: 65px 22px 40px;
+  }
+
+  .groom-note-inner {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .groom-copy {
+    max-width: 520px;
+  }
+
+  .groom-kicker {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .groom-copy h2 {
+    font-size: 75px;
+  }
+
+  .groom-message {
+    font-size: 21px;
+    line-height: 1.5;
+  }
+
+  .groom-portrait-wrap {
+    width: min(100%, 340px);
+    height: 440px;
+  }
+
+  .groom-sticker-heart {
+    right: -12px;
+    top: 80px;
+  }
+
+  .groom-signature {
+    font-size: 16px;
+    margin-top: 30px;
+  }
+}
 
 </style>
 </head>

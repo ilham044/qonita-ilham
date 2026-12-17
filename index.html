@@ -9,98 +9,114 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box}
-
-body{
- margin:0;
- min-height:100vh;
- display:grid;
- place-items:center;
- padding:20px;
- background:linear-gradient(145deg,#650b17,#2b050b);
- font-family:Montserrat,sans-serif;
- color:#32171a
+* {
+ box-sizing: border-box;
 }
 
-.panel{
- width:min(100%,540px);
- background:#fff8ed;
- border:1px solid #d6ad55;
- padding:30px;
- box-shadow:0 20px 70px #0007
+body {
+ margin: 0;
+ min-height: 100vh;
+ display: grid;
+ place-items: center;
+ padding: 20px;
+ background: linear-gradient(145deg,#650b17,#2b050b);
+ font-family: Montserrat,sans-serif;
+ color: #32171a;
 }
 
-h1{
- text-align:center;
- font:600 38px "Cormorant Garamond";
- color:#650b17;
- margin:0 0 6px
+.panel {
+ width: min(100%,540px);
+ background: #fff8ed;
+ border: 1px solid #d6ad55;
+ padding: 30px;
+ box-shadow: 0 20px 70px #0007;
 }
 
-.sub{
- text-align:center;
- font-size:12px;
- line-height:1.8;
- color:#74503f;
- margin:0 0 25px
+h1 {
+ text-align: center;
+ font: 600 38px "Cormorant Garamond";
+ color: #650b17;
+ margin: 0 0 6px;
 }
 
-label{
- display:block;
- font-size:12px;
- font-weight:700;
- margin:15px 0 7px
+.sub {
+ text-align: center;
+ font-size: 12px;
+ line-height: 1.8;
+ color: #74503f;
+ margin: 0 0 25px;
 }
 
-input[type=url],input[type=text]{
- width:100%;
- padding:14px;
- border:1px solid #d6ad55;
- border-radius:4px;
- background:#fff;
- font:13px Montserrat
+label {
+ display: block;
+ font-size: 12px;
+ font-weight: 700;
+ margin: 15px 0 7px;
 }
 
-input[readonly]{
- background:#f5eddf;
- color:#74503f;
- cursor:not-allowed
+input[type=url],
+input[type=text] {
+ width: 100%;
+ padding: 14px;
+ border: 1px solid #d6ad55;
+ border-radius: 4px;
+ background: #fff;
+ font: 13px Montserrat;
 }
 
-button{
- width:100%;
- padding:14px;
- margin-top:12px;
- border:1px solid #d6ad55;
- border-radius:4px;
- background:#d6ad55;
- color:#2b090d;
- font-weight:700;
- cursor:pointer;
- font-family:Montserrat,sans-serif
+input[readonly] {
+ background: #f5eddf;
+ color: #74503f;
+ cursor: not-allowed;
 }
 
-button:hover{background:#c49a42}
-
-.result{
- display:none;
- margin-top:20px;
- padding:15px;
- background:#fff;
- border:1px dashed #b88932;
- overflow-wrap:anywhere;
- font-size:12px;
- line-height:1.8
+button {
+ width: 100%;
+ padding: 14px;
+ margin-top: 12px;
+ border: 1px solid #d6ad55;
+ border-radius: 4px;
+ background: #d6ad55;
+ color: #2b090d;
+ font-weight: 700;
+ cursor: pointer;
+ font-family: Montserrat,sans-serif;
 }
 
-.result.show{display:block}
-
-.note{
- font-size:11px;
- color:#74503f;
- line-height:1.8;
- margin:18px 0 0
+button:hover {
+ background: #c49a42;
 }
+
+.result {
+ display: none;
+ margin-top: 20px;
+ padding: 15px;
+ background: #fff;
+ border: 1px dashed #b88932;
+ overflow-wrap: anywhere;
+ font-size: 12px;
+ line-height: 1.8;
+}
+
+.result.show {
+ display: block;
+}
+
+.note {
+ font-size: 11px;
+ color: #74503f;
+ line-height: 1.8;
+ margin: 18px 0 0;
+}
+
+#link {
+ margin-top: 8px;
+ padding: 10px;
+ background: #f5eddf;
+ border-radius: 4px;
+ overflow-wrap: anywhere;
+}
+
 </style>
 </head>
 
@@ -163,36 +179,39 @@ Nama tamu akan ditampilkan tanpa tambahan tulisan pasangan.
 
 <script>
 
-function createLink(){
+function createLink() {
 
- const base=document.getElementById('base').value.trim();
- const name=document.getElementById('name').value.trim();
+ const base = document.getElementById('base').value.trim();
+ const name = document.getElementById('name').value.trim();
 
- if(!base){
+ if (!base) {
   alert('Alamat website undangan belum tersedia.');
   return;
  }
 
- if(!name){
+ if (!name) {
   alert('Masukkan nama tamu terlebih dahulu.');
   return;
  }
 
- try{
+ try {
 
-  const url=new URL(base);
+  const url = new URL(base);
 
-  url.search='';
-  url.hash='';
+  url.search = '';
+  url.hash = '';
 
-  url.searchParams.set('to',name);
-  url.searchParams.set('pasangan','0');
+  // Mengirim nama tamu tanpa tambahan pasangan
+  url.searchParams.set('to', name);
 
-  document.getElementById('link').textContent=url.toString();
+  // Memastikan website utama tidak menampilkan & Pasangan
+  url.searchParams.set('pasangan', '0');
+
+  document.getElementById('link').textContent = url.toString();
 
   document.getElementById('result').classList.add('show');
 
- }catch(e){
+ } catch (e) {
 
   alert('Alamat website belum valid.');
 
@@ -200,19 +219,25 @@ function createLink(){
 
 }
 
-async function copyLink(){
+async function copyLink() {
 
- const text=document.getElementById('link').textContent;
+ const text = document.getElementById('link').textContent;
 
- try{
+ if (!text) {
+  alert('Buat link undangan terlebih dahulu.');
+  return;
+ }
+
+ try {
 
   await navigator.clipboard.writeText(text);
   alert('Link berhasil disalin.');
 
- }catch(e){
+ } catch (e) {
 
-  const t=document.createElement('textarea');
-  t.value=text;
+  const t = document.createElement('textarea');
+
+  t.value = text;
   document.body.appendChild(t);
   t.select();
   document.execCommand('copy');
@@ -224,17 +249,17 @@ async function copyLink(){
 
 }
 
-function sendWhatsApp(){
+function sendWhatsApp() {
 
- const name=document.getElementById('name').value.trim();
- const link=document.getElementById('link').textContent;
+ const name = document.getElementById('name').value.trim();
+ const link = document.getElementById('link').textContent;
 
- if(!link){
+ if (!link) {
   alert('Buat link undangan terlebih dahulu.');
   return;
  }
 
- const message=`Assalamu'alaikum Warahmatullahi Wabarakatuh.
+ const message = `Assalamu'alaikum Warahmatullahi Wabarakatuh.
 
 Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i ${name} untuk menghadiri acara pernikahan kami.
 
@@ -253,11 +278,18 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
 Hormat kami,
 Ilham & Qonita`;
 
- const whatsappURL='https://wa.me/?text='+encodeURIComponent(message);
+ const whatsappURL = 'https://wa.me/?text=' + encodeURIComponent(message);
 
- window.open(whatsappURL,'_blank');
+ window.open(whatsappURL, '_blank');
 
 }
+
+// Tekan Enter untuk membuat link
+document.getElementById('name').addEventListener('keydown', function(e) {
+ if (e.key === 'Enter') {
+  createLink();
+ }
+});
 
 </script>
 

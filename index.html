@@ -196,6 +196,25 @@ footer small{display:block;font:11px Montserrat;color:#fff8;margin-top:8px}
 .qris-card .gift-owner strong{color:#4b2525;font-weight:600}
 .qris-image{display:block;width:min(100%,230px);aspect-ratio:1/1;object-fit:contain;background:#fff;margin:0 auto;border:0}
 .qris-caption{margin:11px 0 0;color:#9a8978;font-size:9px;letter-spacing:.5px;line-height:1.6}
+.bank-logo{
+  display:block;width:min(100%,165px);height:42px;max-width:165px;
+  object-fit:contain;margin:18px auto 12px;
+}
+.gift-number-label{
+  margin:8px 0 3px;color:#76675c;font-size:10px;
+  letter-spacing:1.2px;font-weight:600;
+}
+.gift-number{
+  margin:4px 0 12px;color:#352326;font-size:16px;
+  font-weight:600;letter-spacing:.5px;font-variant-numeric:tabular-nums;
+}
+.gift-copy{
+  border:1px solid var(--gold);border-radius:22px;padding:9px 18px;
+  background:linear-gradient(135deg,#f1cf7d,#b98932);color:#2b090d;
+  font:600 11px Montserrat,sans-serif;cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+.gift-copy:hover{transform:translateY(-1px);box-shadow:0 5px 14px #6a421b22}
 .gift-note{max-width:600px;margin:25px auto 0;color:#7d6a5d;font:italic 17px/1.6 "Cormorant Garamond",serif}
 @media(max-width:600px){
  .gift-section{padding:65px 5%}
@@ -204,6 +223,8 @@ footer small{display:block;font:11px Montserrat;color:#fff8;margin-top:8px}
  .gift-cards.qris-cards{grid-template-columns:1fr;max-width:340px;gap:14px}
  .qris-card{padding:22px 18px 18px}
  .qris-image{width:min(100%,235px)}
+ .bank-logo{width:145px;height:38px;margin-top:16px}
+ .gift-number{font-size:15px}
  .gift-note{font-size:16px;margin-top:22px}
 }
 </style>

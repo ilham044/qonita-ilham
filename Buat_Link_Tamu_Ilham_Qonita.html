@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pembuat Link Tamu — Ilham & Qonita</title>
+<title>Pembuat Link Tamu — Ilham & Qonita 30 DESEMBER 2026</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -76,11 +77,16 @@ button{
  color:#2b090d;
  font-weight:700;
  cursor:pointer;
- font-family:Montserrat,sans-serif
+ font-family:Montserrat,sans-serif;
+ transition:.2s
 }
 
 button:hover{
  background:#c49a42
+}
+
+button:active{
+ transform:scale(.98)
 }
 
 .result{
@@ -140,7 +146,7 @@ Buat link undangan personal tanpa mengedit kodingan.
 <input
  id="name"
  type="text"
- placeholder="Contoh: Ilham"
+ placeholder="Contoh: Ilham & Pasangan"
  autocomplete="off"
 >
 
@@ -155,7 +161,7 @@ Buat Link Undangan
 <div id="link"></div>
 
 <button type="button" onclick="copyLink()">
-Salin Link Undangan
+Salin Link Undangan + Ucapan
 </button>
 
 <button type="button" onclick="sendWhatsApp()">
@@ -166,8 +172,8 @@ Kirim via WhatsApp
 
 <p class="note">
 Cara pakai: ketik nama tamu, lalu klik Buat Link Undangan.
-Alamat website sudah otomatis terisi.
-Nama tamu akan ditampilkan sesuai nama yang dimasukkan, tanpa tambahan tulisan pasangan.
+Klik Salin Link Undangan + Ucapan untuk menyalin seluruh
+pesan beserta link undangan.
 </p>
 
 </main>
@@ -193,15 +199,8 @@ function createLink(){
 
   const url=new URL(base);
 
-  // Hapus seluruh parameter lama, termasuk parameter pasangan
-  url.searchParams.delete('pasangan');
   url.search='';
-
-  // Hanya gunakan parameter nama tamu
   url.searchParams.set('to',name);
-
-  // Pastikan tidak ada parameter pasangan
-  url.searchParams.delete('pasangan');
 
   document.getElementById('link').textContent=url.toString();
 
@@ -215,46 +214,13 @@ function createLink(){
 
 }
 
-async function copyLink(){
-
- const text=document.getElementById('link').textContent;
-
- if(!text){
-  alert('Buat link undangan terlebih dahulu.');
-  return;
- }
-
- try{
-
-  await navigator.clipboard.writeText(text);
-  alert('Link berhasil disalin.');
-
- }catch(e){
-
-  const t=document.createElement('textarea');
-  t.value=text;
-  document.body.appendChild(t);
-  t.select();
-  document.execCommand('copy');
-  t.remove();
-
-  alert('Link berhasil disalin.');
-
- }
-
-}
-
-function sendWhatsApp(){
+// Pesan yang digunakan bersama oleh kedua tombol
+function getInvitationMessage(){
 
  const name=document.getElementById('name').value.trim();
- const link=document.getElementById('link').textContent;
+ const link=document.getElementById('link').textContent.trim();
 
- if(!link){
-  alert('Buat link undangan terlebih dahulu.');
-  return;
- }
-
- const message=`Assalamu'alaikum Warahmatullahi Wabarakatuh.
+ return `Assalamu'alaikum Warahmatullahi Wabarakatuh.
 
 Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i ${name} untuk menghadiri acara pernikahan kami.
 
@@ -273,16 +239,81 @@ Wassalamu'alaikum Warahmatullahi Wabarakatuh.
 Hormat kami,
 Ilham & Qonita`;
 
+}
+
+// Salin seluruh pesan beserta link
+async function copyLink(){
+
+ const link=document.getElementById('link').textContent.trim();
+
+ if(!link){
+  alert('Buat link undangan terlebih dahulu.');
+  return;
+ }
+
+ const message=getInvitationMessage();
+
+ try{
+
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(message);
+  }else{
+   throw new Error('Clipboard tidak tersedia');
+  }
+
+  alert('Seluruh pesan undangan beserta link berhasil disalin!');
+
+ }catch(e){
+
+  const t=document.createElement('textarea');
+
+  t.value=message;
+  t.style.position='fixed';
+  t.style.left='-9999px';
+
+  document.body.appendChild(t);
+  t.focus();
+  t.select();
+
+  const success=document.execCommand('copy');
+
+  t.remove();
+
+  if(success){
+   alert('Seluruh pesan undangan beserta link berhasil disalin!');
+  }else{
+   alert('Gagal menyalin. Silakan coba kembali.');
+  }
+
+ }
+
+}
+
+// Kirim pesan yang sama ke WhatsApp
+function sendWhatsApp(){
+
+ const link=document.getElementById('link').textContent.trim();
+
+ if(!link){
+  alert('Buat link undangan terlebih dahulu.');
+  return;
+ }
+
+ const message=getInvitationMessage();
+
  const whatsappURL='https://wa.me/?text='+encodeURIComponent(message);
 
  window.open(whatsappURL,'_blank');
 
 }
 
+// Enter untuk membuat link
 document.getElementById('name').addEventListener('keydown',function(e){
+
  if(e.key==='Enter'){
   createLink();
  }
+
 });
 
 </script>
